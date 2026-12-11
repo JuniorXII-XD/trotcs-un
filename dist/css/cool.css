@@ -1,0 +1,70 @@
+/* TROTCS UN — "cool" layer. Loaded last on index.html only; additive, removable by deleting the link + script.
+   Idea: the hero photo rests in the dark and your cursor is the flashlight that brings the memory to colour. */
+
+/* ---- Hero flashlight ---------------------------------------------------- */
+.hero-media,.hero-spot {
+  background-image:linear-gradient(90deg,#0b171ff5 4%,#0b171fda 30%,#0b171f30 72%),linear-gradient(0deg,#101820c9,transparent 45%),url('../assets/hero_artwork_opt.webp');
+  background-position:center,center,67% 44%; background-size:cover; background-repeat:no-repeat;
+}
+.hero-spot { position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(90deg,#0b171fb0 4%,#0b171f70 30%,#0b171f10 72%),linear-gradient(0deg,#101820a0,transparent 45%),url('../assets/hero_artwork_opt.webp'); filter:saturate(1.2) brightness(1.08); }
+.hero-ring { display:none; }
+@media (max-width:768px) {
+  .hero-media,.hero-spot {
+    background-image:linear-gradient(90deg,#0b171fd9,#0b171f75),linear-gradient(0deg,#101820e0,transparent 80%),url('../assets/hero_artwork_opt-720.webp');
+    background-position:center,center,60% center;
+  }
+  .hero-spot { background-image:linear-gradient(90deg,#0b171f99,#0b171f40),linear-gradient(0deg,#101820c0,transparent 80%),url('../assets/hero_artwork_opt-720.webp'); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .js:not(.reduce-motion) .hero-media { filter:grayscale(.92) brightness(.72) contrast(1.05); }
+  .js:not(.reduce-motion) .hero-spot {
+    --mx:58%; --my:50%; --r:clamp(170px,22vw,330px);
+    -webkit-mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 0,#000 38%,transparent 100%);
+            mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 0,#000 38%,transparent 100%);
+    animation:hero-settle 1.2s cubic-bezier(.2,.6,.3,1) both;
+  }
+  .js:not(.reduce-motion) .hero-ring {
+    display:block; position:absolute; z-index:1; left:var(--rx,58%); top:var(--ry,50%); width:calc(var(--r,260px) * .9); aspect-ratio:1; pointer-events:none;
+    --r:clamp(170px,22vw,330px);
+    translate:-50% -50%;
+    border:1px solid #f4b71966; border-radius:50%;
+    background:
+      linear-gradient(#f4b719,#f4b719) 50% 0/1px 14px no-repeat,
+      linear-gradient(#f4b719,#f4b719) 50% 100%/1px 14px no-repeat,
+      linear-gradient(#f4b719,#f4b719) 0 50%/14px 1px no-repeat,
+      linear-gradient(#f4b719,#f4b719) 100% 50%/14px 1px no-repeat;
+    opacity:.8;
+  }
+}
+@media (hover:none) { .hero-ring { display:none !important; } }
+/* Reduced motion: the original full-colour photograph, no overlay. */
+.reduce-motion .hero-spot,.reduce-motion .hero-ring { display:none; }
+@media (prefers-reduced-motion:reduce) { .hero-spot,.hero-ring { display:none; } }
+
+/* ---- Ticker that actually moves ----------------------------------------- */
+.ticker { background:var(--gold); border-bottom:0; }
+.ticker div { display:block; width:max-content; text-align:left; white-space:nowrap; will-change:transform; }
+.ticker span { color:var(--navy); }
+@keyframes ticker-run { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:no-preference) {
+  .js:not(.reduce-motion) .ticker div { animation:ticker-run 34s linear infinite; }
+  .js:not(.reduce-motion) .ticker:hover div { animation-play-state:paused; }
+}
+
+/* ---- Scroll progress ----------------------------------------------------- */
+.scroll-line { position:fixed; z-index:60; top:0; left:0; right:0; height:3px; background:var(--gold); transform-origin:0 50%; transform:scaleX(var(--scroll,0)); pointer-events:none; }
+.reduce-motion .scroll-line { display:none; }
+
+/* ---- Parallax on the photo strip and the UN mark (set by cool.js) ------- */
+@media (min-width:769px) and (prefers-reduced-motion:no-preference) {
+  .js:not(.reduce-motion) .memory-film a:nth-child(1) { translate:0 calc(var(--film,0) * 34px); }
+  .js:not(.reduce-motion) .memory-film a:nth-child(2) { translate:0 calc(var(--film,0) * -26px); }
+  .js:not(.reduce-motion) .memory-film a:nth-child(3) { translate:0 calc(var(--film,0) * 46px); }
+  .js:not(.reduce-motion) .manifesto-mark { translate:calc(var(--mark,0) * -90px) 0; }
+}
+
+/* ---- Feature cards: gold underline draws in on hover/focus --------------- */
+.feature-card { position:relative; }
+.feature-card::after { content:''; position:absolute; left:0; bottom:-1px; height:3px; width:100%; background:var(--gold); transform:scaleX(0); transform-origin:0 50%; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+.feature-card:hover::after,.feature-card:focus-visible::after { transform:scaleX(1); }
+.reduce-motion .feature-card::after { transition:none; }
