@@ -54,7 +54,8 @@
 [aria-invalid=true] { border-color: #b3261e !important; box-shadow: inset 0 -2px 0 #b3261e; }
 .auth-google { display: flex; width: 100%; align-items: center; justify-content: center; gap: .7rem; min-height: 52px; margin-top: .75rem; padding: .6rem 1rem; background: #fff; color: var(--ink); border: 1px solid #a8b6b2; font: 500 .9375rem 'Prompt', sans-serif; cursor: pointer; }
 .auth-google:hover:not(:disabled) { border-color: var(--teal); background: #f2f7f6; }
-.auth-google:disabled, .member-submit:disabled, .login-popup-submit:disabled { opacity: .6; cursor: progress; }
+.auth-google:disabled { opacity: .6; cursor: not-allowed; }
+form[data-busy="1"] :is(.auth-google, .member-submit, .login-popup-submit):disabled { opacity: .6; cursor: progress; }
 .auth-divider { display: flex; align-items: center; gap: .8rem; margin: 1rem 0 .25rem; color: #53646b; font-size: .8125rem; }
 .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #c9d1c9; }
 .login-popup-options a, .member-options a { color: #536365; font-size: .8125rem; text-decoration: underline; }

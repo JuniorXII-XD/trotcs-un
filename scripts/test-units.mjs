@@ -99,4 +99,15 @@ const root = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '')
 const leaks = walk(root).filter(p => /\.(js|mjs|html|css|json|sql|md|example)$/.test(p) && !p.endsWith('package-lock.json')).filter(p => /sb_secret_[A-Za-z0-9_-]{16,}|GOCSPX-[A-Za-z0-9_-]{10,}|eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}\./.test(fs.readFileSync(p, 'utf8')));
 assert.deepEqual(leaks, []);
 ok('source tree contains no secret-looking keys');
+
+// --- auth CSS: cursor:not-allowed only on disabled states, never on enabled inputs/submit buttons
+for (const file of ['dist/css/member.css', 'dist/css/theme.css', 'dist/css/app.css']) {
+  const css = fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (/cursor\s*:\s*not-allowed/i.test(body)) {
+      assert.match(sel, /:disabled|\[aria-disabled\s*=\s*['"]?true['"]?\]/i, `${file}: not-allowed cursor outside disabled selector: ${sel.trim()}`);
+    }
+  }
+}
+ok('auth CSS: not-allowed cursor is scoped strictly to disabled controls');
 console.log(`\n${n} unit groups passed`);

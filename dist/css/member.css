@@ -1,4 +1,4 @@
-/* Membership presentation only. Inputs stay disabled until real authentication exists. */
+/* Auth page layout & form styles (login, register, forgot/reset password). */
 .member-main { background:var(--ink); padding:3rem var(--page-gutter) 4rem; }
 .member-shell { display:grid; grid-template-columns:1fr 1fr; max-width:1420px; margin:auto; border:1px solid #ffffff2b; }
 .member-visual { display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; min-width:0; padding:2.4rem; color:var(--ivory); background:linear-gradient(180deg,#111b67d9,#10182075 48%,#071f24f0),url('../assets/hero_artwork_opt.webp') 58% center/cover no-repeat; }
@@ -32,7 +32,8 @@
 .member-field { margin-bottom:1.15rem; min-width:0; }
 .member-field label { display:block; margin-bottom:.45rem; font-size:.875rem; color:#253b3f; font-weight:500; }
 .member-input { position:relative; }
-.member-input input { display:block; width:100%; height:52px; padding:.8rem 1rem; font-size:1rem; line-height:1.5; color:#5c6b6d; background:#fffdf7; border:1px solid #829495; border-radius:0; opacity:1; cursor:not-allowed; -webkit-text-fill-color:#5c6b6d; }
+.member-input input { display:block; width:100%; height:52px; padding:.8rem 1rem; font-size:1rem; line-height:1.5; color:var(--ink); background:#fffdf7; border:1px solid #829495; border-radius:0; opacity:1; cursor:text; }
+.member-input input:disabled { color:#5c6b6d; -webkit-text-fill-color:#5c6b6d; cursor:not-allowed; }
 .member-input input::placeholder { color:#667674; opacity:1; }
 .member-input input[type=password] { padding-right:3rem; }
 .password-mark { position:absolute; right:1rem; top:50%; transform:translateY(-50%); letter-spacing:.15em; color:#60726d; pointer-events:none; }
@@ -40,8 +41,10 @@
 .member-options { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin:.5rem 0 1.5rem; }
 .member-options label { display:flex; align-items:center; gap:.5rem; font-size:.8125rem; color:#536365; }
 .member-options input { width:16px; height:16px; margin:0; }
-.member-options button { background:none; padding:.3rem 0; border:0; font-size:.8125rem; color:#536365; cursor:not-allowed; }
-.member-submit { display:flex; width:100%; align-items:center; justify-content:space-between; gap:1rem; min-height:56px; border:0; border-left:4px solid #b67c00; background:var(--gold); color:var(--ink); font-size:1rem; font-weight:600; padding:.8rem 1rem; opacity:1; cursor:not-allowed; }
+.member-options button { background:none; padding:.3rem 0; border:0; font-size:.8125rem; color:#536365; cursor:pointer; }
+.member-options button:disabled { cursor:not-allowed; }
+.member-submit { display:flex; width:100%; align-items:center; justify-content:space-between; gap:1rem; min-height:56px; border:0; border-left:4px solid #b67c00; background:var(--gold); color:var(--ink); font-size:1rem; font-weight:600; padding:.8rem 1rem; opacity:1; cursor:pointer; }
+.member-submit:disabled { cursor:not-allowed; }
 .member-submit span { font-size:.75rem; font-weight:400; }
 .member-switch { margin:1.5rem 0 1.8rem; text-align:center; font-size:.875rem; color:#536365; }
 .member-switch a { display:inline-flex; min-height:44px; align-items:center; color:var(--teal); font-weight:600; text-decoration:underline; }
