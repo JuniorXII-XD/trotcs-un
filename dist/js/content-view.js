@@ -6,17 +6,16 @@
   const e = C.escape, $ = id => document.getElementById(id);
   const notice = $('contentPreviewNotice');
   const showNotice = (text, kind = 'info') => { if (!notice) return; notice.hidden = !text; notice.textContent = text || ''; notice.dataset.kind = kind; };
-  const SAMPLE_NOTE = 'กำลังแสดงข้อมูลตัวอย่างแบบอ่านอย่างเดียว เพราะเว็บไซต์ยังไม่ได้เชื่อมต่อฐานข้อมูล ข้อมูลนี้ไม่ใช่ประกาศของชุมนุม';
   const stateBox = (title, text, retry) => `<div class="content-empty" role="status"><h2>${e(title)}</h2><p>${e(text)}</p>${retry ? '<button class="cms-btn" type="button" data-retry>ลองอีกครั้ง</button>' : ''}</div>`;
   const loading = target => { if (target) target.innerHTML = '<div class="content-empty" role="status" aria-busy="true"><p>กำลังโหลดเนื้อหา…</p></div>'; };
 
   /** → { sample, items: { activity, news, album, about } } */
   async function load(kinds) {
-    if (!B.configured) {
-      showNotice(SAMPLE_NOTE, 'sample');
-      return { sample: true, items: { activity: C.sample.activities, news: [], album: C.sample.albums, about: [] } };
-    }
     const items = { activity: [], news: [], album: [], about: [] };
+    if (!B.configured) {
+      showNotice('');
+      return { sample: false, items };
+    }
     await Promise.all(kinds.map(async k => { items[k] = await C.listPublished(k); }));
     showNotice('');
     return { sample: false, items };
@@ -43,7 +42,7 @@
       const draw = () => {
         const q = search.value.trim().toLocaleLowerCase('th');
         const shown = list.filter(a => (!category.value || a.body.category === category.value) && (!year.value || (a.body.date || '').startsWith(year.value)) && `${a.title} ${a.body.summary || ''}`.toLocaleLowerCase('th').includes(q));
-        $('activityCount').textContent = `${shown.length} รายการ${sample ? 'ตัวอย่าง' : ''}`;
+        $('activityCount').textContent = `${shown.length} รายการ`;
         if (!list.length) { grid.innerHTML = stateBox('ยังไม่มีกิจกรรมที่เผยแพร่', 'เมื่อชุมนุมประกาศกิจกรรม รายการจะแสดงที่นี่'); return; }
         grid.innerHTML = shown.length ? shown.map(a => `<article class="event-card"><a class="event-cover" href="activity.html?id=${e(a.id)}"><img src="${e(img.url(a.body.cover, true))}" alt="${e(img.alt(a.body.cover) || a.title)}" width="720" height="480" loading="lazy">${a.body.category ? `<span class="event-tag">${e(a.body.category)}</span>` : ''}</a><div class="event-card-body"><p class="event-date">${e(C.dateLabel(a.body.date))}</p><h2><a href="activity.html?id=${e(a.id)}">${e(a.title)}</a></h2><p>${e(a.body.summary || '')}</p><a class="text-link" href="activity.html?id=${e(a.id)}">ดูรายละเอียดกิจกรรม</a></div></article>`).join('')
           : '<div class="content-empty"><h2>ไม่พบกิจกรรมที่ตรงกัน</h2><p>ลองเปลี่ยนคำค้นหาหรือตัวกรอง</p><button class="cms-btn" id="clearActivityFilters" type="button">ล้างตัวกรอง</button></div>';
@@ -63,7 +62,7 @@
       if (!a) { heading.textContent = 'ไม่พบกิจกรรมนี้'; detail.innerHTML = '<div class="content-empty"><p>กิจกรรมนี้อาจถูกลบหรือยังไม่เผยแพร่</p><a class="cms-btn primary" href="activities.html">กลับไปดูกิจกรรม</a></div>'; return; }
       heading.textContent = a.title; document.title = `${a.title} | TROTCS UN`;
       const img = await C.imageResolver([a.body.cover].filter(Boolean)), album = items.album.find(x => x.id === a.body.album_id);
-      detail.innerHTML = `<img class="detail-cover" src="${e(img.url(a.body.cover))}" alt="${e(img.alt(a.body.cover) || a.title)}" width="1600" height="1067"><div class="detail-layout"><article class="detail-copy"><span class="content-eyebrow">ABOUT THIS ACTIVITY</span><h2>รายละเอียดกิจกรรม</h2><p class="lead">${e(a.body.summary || '')}</p><p class="preserve-lines">${e(a.body.body || '')}</p>${album ? `<a class="cms-btn primary" href="gallery.html?album=${e(album.id)}">ดูอัลบั้ม ${e(album.title)}</a>` : ''}</article><aside class="detail-meta"><h2>ข้อมูลกิจกรรม</h2><dl><dt>หมวดหมู่</dt><dd>${e(a.body.category || '—')}</dd><dt>วันที่</dt><dd>${e(C.dateLabel(a.body.date))}</dd><dt>สถานที่</dt><dd>${e(a.body.location || 'รอยืนยันสถานที่')}</dd></dl>${sample ? '<p>ข้อมูลนี้เป็นตัวอย่าง ยังไม่ใช่ประกาศกิจกรรมอย่างเป็นทางการ</p>' : ''}</aside></div>`;
+      detail.innerHTML = `<img class="detail-cover" src="${e(img.url(a.body.cover))}" alt="${e(img.alt(a.body.cover) || a.title)}" width="1600" height="1067"><div class="detail-layout"><article class="detail-copy"><span class="content-eyebrow">ABOUT THIS ACTIVITY</span><h2>รายละเอียดกิจกรรม</h2><p class="lead">${e(a.body.summary || '')}</p><p class="preserve-lines">${e(a.body.body || '')}</p>${album ? `<a class="cms-btn primary" href="gallery.html?album=${e(album.id)}">ดูอัลบั้ม ${e(album.title)}</a>` : ''}</article><aside class="detail-meta"><h2>ข้อมูลกิจกรรม</h2><dl><dt>หมวดหมู่</dt><dd>${e(a.body.category || '—')}</dd><dt>วันที่</dt><dd>${e(C.dateLabel(a.body.date))}</dd><dt>สถานที่</dt><dd>${e(a.body.location || 'รอยืนยันสถานที่')}</dd></dl></aside></div>`;
     });
   }
 
@@ -116,5 +115,5 @@
       aboutTitle.textContent = a.title; document.querySelector('[data-about-intro]').textContent = a.body.intro || '';
       document.querySelector('[data-about-sections]').innerHTML = (a.body.sections || []).map(s => `<div class="mv-card"><h3>${e(s.title)}</h3><p class="preserve-lines">${e(s.body || '')}</p></div>`).join('');
     }).catch(err => { console.warn(err); showNotice('โหลดข้อมูลล่าสุดของหน้านี้ไม่สำเร็จ จึงแสดงข้อความเดิมที่มากับเว็บไซต์', 'warn'); });
-  } else if (aboutTitle) showNotice(SAMPLE_NOTE, 'sample');
+  }
 })();
