@@ -6,7 +6,6 @@
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const status = document.getElementById('loadingStatus');
-  const skip = screen.querySelector('[data-skip-loading]');
   const sessionKey = 'trotcs-intro-seen';
   let timer = 0, exitTimer = 0, generation = 0, active = false, returnFocus = null;
   const reduced = () => motion.matches || root.classList.contains('reduce-motion');
@@ -64,7 +63,6 @@
       timer = setTimeout(() => finish(), remaining);
     });
   }
-  skip.addEventListener('click', () => { if (!returnFocus) returnFocus = document.getElementById('main'); finish(true); });
   screen.addEventListener('cancel', event => { event.preventDefault(); if (!returnFocus) returnFocus = document.getElementById('main'); finish(true); });
   screen.addEventListener('close', () => { if (!screen.open) cleanup(); });
   motion.addEventListener('change', () => { if (reduced()) finish(true); });

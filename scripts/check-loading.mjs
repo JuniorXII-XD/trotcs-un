@@ -22,8 +22,8 @@ function setup({reduced=false,seen=false,hash='',storageBlocked=false}={}) {
 }
 let h=setup();assert(h.screen.open);h.tick(3499);assert(h.screen.open);assert(!h.root.classes.has('loading-revealing'));h.tick(1);assert(h.root.classes.has('loading-revealing'));assert(h.screen.classes.has('loading-leaving'));h.tick(899);assert(h.screen.open);h.tick(1);assert(!h.screen.open);assert(!h.root.classes.has('loading-active'));
 console.log('PASS: stalled assets cannot keep the loading screen open beyond 4400 ms');
-h=setup();h.skip.fire('click');assert(!h.screen.open);assert.equal(h.doc.activeElement,h.main);assert.equal(h.jobs.size,0);h.replay.fire('click');h.screen.fire('cancel');assert(!h.screen.open);assert.equal(h.doc.activeElement,h.replay);
-console.log('PASS: skip, Escape, replay and focus return');
+h=setup();h.screen.fire('cancel');assert(!h.screen.open);assert.equal(h.doc.activeElement,h.main);assert.equal(h.jobs.size,0);h.replay.fire('click');h.screen.fire('cancel');assert(!h.screen.open);assert.equal(h.doc.activeElement,h.replay);
+console.log('PASS: Escape, replay and focus return');
 for(const options of [{reduced:true},{seen:true},{hash:'#main'}]){h=setup(options);assert(!h.screen.open);assert.equal(h.jobs.size,0);}
 console.log('PASS: reduced motion, repeat visit and anchor link bypass');
 h=setup({storageBlocked:true});assert(h.screen.open);h.motion.matches=true;h.motion.fire('change');assert(!h.screen.open);
